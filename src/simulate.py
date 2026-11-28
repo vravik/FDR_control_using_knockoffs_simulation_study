@@ -50,7 +50,7 @@ class SimulationStudy:
     completed batches. An interruption during a scenario repeats that batch.
     """
 
-    def __init__(self, scenarios, alpha = 0.2, seed=20261020,
+    def __init__(self, scenarios, alpha=0.2, seed=20261020,
                  out_dir="results/raw", methods=None):
         self.scenarios, self.alpha, self.seed = scenarios, alpha, seed
         self.out_dir = Path(out_dir)

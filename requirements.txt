@@ -6,3 +6,5 @@ statsmodels
 knockpy
 tqdm
 pytest
+line_profiler
+snakeviz

@@ -51,7 +51,7 @@ def make_scenarios():
                 'n_reps' : 20, 
                 "error_distribution": "normal"
             }
-        
+            
 
     return scenarios
     

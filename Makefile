@@ -3,7 +3,7 @@ SEED ?= 20261021
 ALPHA ?= 0.2
 ANALYZE_ARGS ?= 
 
-.PHONY: all simulate analyze figures clean test
+.PHONY: all setup simulate analyze figures clean test
 
 all: figures
 	
@@ -35,7 +35,6 @@ figures : .figures_complete
 .figures_complete: src/metrics.py .analysis_complete
 	$(PYTHON) -m src.metrics --stage figures
 	touch .figures_complete
-
 
 
 test:

@@ -29,22 +29,22 @@ make all
 
 ## Findings from the bundled default run
 
-At n=20, both tests exceed 5% Type I error under exponential and lognormal
-sampling, with the normal approximation rejecting more often. At n=200, the
-exponential results approach the nominal level, but lognormal Type I error
-remains elevated; see `ANALYSIS.md` for estimates and Monte Carlo uncertainty.
+At given values for n==3000,p=1000, the Benjamini Hochberg method takes about 1.035s 
+to fit on a single dataset, whereas knockoff and knockoff_plus both take about 11.45s,
+just to estimate the non-zero coefficients at a nomimal false discovery rate of 0.2.
+The simulation results are in quite good agreement with what is reported in the
+ manuscript. Please see ANALYSIS.MD for detailed discussions. 
 
 ## Project organization
 
 | Path | Purpose |
 | --- | --- |
-| `config.json` | Central simulation and evaluation settings |
-| `src/dgps.py` | Frozen SciPy DGPs, scenarios, and task-based RNGs |
-| `src/methods.py` | Common regression fitting interface and three methods |
+| `scenarios.py` | Central simulation and evaluation settings |
+| `src/dgps.py` | Frozen DGPs for Regression models |
+| `src/methods.py` | FDR evaluation with three methods |
 | `src/simulation.py` | Shared datasets, raw outputs, provenance, checkpoints |
-| `src/metrics.py` | Evaluation, and scripts to generate three figures |
+| `src/metrics.py` | Evaluation, and scripts to generate diagnostic plot and three figures |
 | `tests/test_study.py` | Four focused standard-library unit tests |
-| `data/simulated/` | Dataset cache |
 | `results/raw/` | Study-specific CSVs, metadata, and source snapshots |
 | `results/summary.csv` | Derived tables |
 | `results/figures/` | main PNG/PDF |
@@ -56,7 +56,8 @@ remains elevated; see `ANALYSIS.md` for estimates and Monte Carlo uncertainty.
 | Command | Effect |
 | --- | --- |
 | `make all` | Generate raw results, summaries, and all visualizations |
-| `make simulate` | Run missing scenario batches and save raw outputs |
+| `make setup` | set up the virtual environment for running study |
+| `make simulate` | Run scenario batches and save raw outputs |
 | `make analyze` | Rebuild summaries from saved outputs; simulation batches are reused |
 | `make figures` | Rebuild summaries and main figures |
 | `make test` | Run tests with Python's `pytest` |
