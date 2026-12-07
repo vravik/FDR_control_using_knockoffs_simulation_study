@@ -9,8 +9,7 @@ both methods with varying signal sparsity, signal amplitude and correlation
 between features
 
 **Data-generating mechanisms.** Generate independent rows of X from 
-$N_p(0, \Sigma_{\rho})$, with $\Sigma_{\rho}[j,k]=rho**abs(j-k)$. When rho = 0, fix
-$\Sigma = I$. Normalize columns of 
+$X \sim N_p(0, \Sigma_{\rho})$, with $\Sigma_{\rho}[j,k]=\rho^{abs(j-k)}$. When $\rho = 0$, fix $\Sigma = I$. Normalize columns of 
 X. Randomly pick k coefficients to assign to $\beta_j \in \{\pm A\}$, and fix 
 all other coefficients at zero. Draw $y \sim N(X\beta, I)$. In all cases, we fix n =
 3000, p = 1000, and vary k, A and rho across experiements. A fresh dataset is 
